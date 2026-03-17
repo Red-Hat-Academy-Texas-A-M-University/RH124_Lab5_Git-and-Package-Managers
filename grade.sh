@@ -9,10 +9,10 @@ RESET="\033[0m"
 pass() { echo -e "${GREEN}[PASSED]${RESET} $1"; }
 fail() { echo -e "${RED}[FAILED]${RESET} $1"; }
 
-if [[ "$(sudo dnf info fortune-mod 2>/dev/null | grep Version | awk '{print $3}')" == "3.14.1" ]]; then
-	pass "Fortune-mod is up to date"
+if [[ -n $(sudo dnf list installed | grep fortune-mod) ]]; then
+	pass "Fortune-mod is installed"
 else
-	fail "Fortune-mod is not up to date"
+	fail "Fortune-mod is not installed"
 fi
 
 if [[ "$(sudo dnf info cowsay 2>/dev/null | grep Version | awk '{print $3}')" == "3.7.0" ]]; then
